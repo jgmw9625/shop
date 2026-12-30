@@ -22,9 +22,9 @@ const logout = async () => {
 </script>
 
 <template lang="pug">
-header(class='sticky top-0 z-10 border-b border-gray-200 bg-white')
-  div(class='mx-auto flex max-w-6xl items-center justify-between px-4 py-3')
-    router-link(:to='{ name: "home" }', class='text-xl font-bold text-blue-950') Store
+header(class='sticky top-0 z-10 border-b border-yolk-400 bg-yolk-200')
+  div(class='mx-auto flex max-w-7xl items-center justify-between px-2.5 py-3')
+    router-link(:to='{ name: "home" }', class='text-xl font-bold text-yolk-900') Store
     div(v-if='user.member', class='flex items-center gap-3')
       span(class='max-w-32 truncate text-sm') {{ user.member.name }}
       el-button(@click='logout') 登出

@@ -1,6 +1,35 @@
 @import 'tailwindcss';
 
+@theme {
+  /* 1440px：和內建斷點同用 rem，產生的 CSS 順序才正確 */
+  --breakpoint-3xl: 90rem;
+
+  --color-yolk-50: #fff9ec;
+  --color-yolk-100: #ffefcc;
+  --color-yolk-200: #fbdc93;
+  --color-yolk-400: #f5b63f;
+  --color-yolk-700: #a85a06;
+  --color-yolk-900: #5a3206;
+}
+
+/* Element Plus 的樣式在本檔之後載入，用 html:root 提高權重才蓋得過 */
+html:root {
+  --el-color-primary: var(--color-yolk-700);
+  --el-color-primary-light-3: #c28338;
+  --el-color-primary-light-5: #d4ad83;
+  --el-color-primary-light-7: #e5ceb4;
+  --el-color-primary-light-8: #eeddcd;
+  --el-color-primary-light-9: #f6efe6;
+  --el-color-primary-dark-2: #864805;
+}
+
+/* Element Plus 在 .el-skeleton 上自行定義顏色，需在同一層覆蓋 */
+html .el-skeleton {
+  --el-skeleton-color: var(--color-yolk-100);
+  --el-skeleton-to-color: var(--color-yolk-200);
+}
+
 body {
-  background-color: var(--color-gray-50);
-  color: var(--color-gray-900);
+  background-color: var(--color-yolk-50);
+  color: var(--color-yolk-900);
 }
