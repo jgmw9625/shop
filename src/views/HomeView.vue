@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { ElButton, ElEmpty, ElInput, ElPagination } from 'element-plus'
 import { Search } from '@element-plus/icons-vue'
 import GoodsCard from '@/views/components/GoodsCard.vue'
 import GoodsCardSkeleton from '@/views/components/GoodsCardSkeleton.vue'
+import GoodsDialog from '@/views/components/GoodsDialog.vue'
+import type { Goods } from '@/entities'
 import { PAGE_SIZE, useGoodsList } from '@/views/composables/use-goods-list'
 import { getPlaceholderImage } from '@/use-cases/goods/get-placeholder-image'
 
@@ -22,6 +24,15 @@ const {
 // 清單與載入骨架共用。欄數與卡片寬度：手機 1 欄 200px；768 起 2 欄、1024 起 3 欄、1440 起 4 欄，皆 300px
 const GRID_CLASS =
   'grid grid-cols-[300px] justify-center gap-5 md:grid-cols-[repeat(2,300px)] lg:grid-cols-[repeat(3,300px)] 3xl:grid-cols-[repeat(4,300px)]'
+
+// 關閉時保留 selected，彈窗淡出過程內容才不會消失
+const selected = ref<Goods | null>(null)
+const isDialogOpen = ref(false)
+
+const openGoods = (goods: Goods) => {
+  selected.value = goods
+  isDialogOpen.value = true
+}
 
 onMounted(load)
 </script>
@@ -60,7 +71,9 @@ div(class='flex flex-col gap-6')
       goods-card(
         :src='goods.imageUrl ?? getPlaceholderImage(goods.name)',
         :name='goods.name',
-        :price='goods.price'
+        :price='goods.price',
+        :is-sold-out='goods.isSoldOut',
+        @select='openGoods(goods)'
       )
 
   el-pagination(
@@ -73,4 +86,6 @@ div(class='flex flex-col gap-6')
     hide-on-single-page,
     @current-change='changePage'
   )
+
+  goods-dialog(v-model='isDialogOpen', :goods='selected')
 </template>
